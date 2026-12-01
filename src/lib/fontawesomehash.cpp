@@ -23,7 +23,7 @@ void FontAwesomeHash::registerQML()
     }
 }
 
-QString FontAwesomeHash::strToGlyph(QString strGlypName)
+QString FontAwesomeHash::strToGlyph(const QString &strGlypName)
 {
     if(faHash.isEmpty()) {
         // START AUTO-GENERATED

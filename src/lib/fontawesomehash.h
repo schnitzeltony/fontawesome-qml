@@ -13,7 +13,7 @@ class FONTAWESOMEQML_EXPORT FontAwesomeHash : public QObject
     Q_OBJECT
 public:
     static void registerQML();
-    Q_INVOKABLE static QString strToGlyph(QString strGlypName);
+    Q_INVOKABLE static QString strToGlyph(const QString &strGlypName);
 private:
     explicit FontAwesomeHash(QObject *parent = nullptr);
     static QObject *getQMLInstance(QQmlEngine *t_engine, QJSEngine *t_scriptEngine);
