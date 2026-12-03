@@ -3,10 +3,8 @@
 #include <QFontDatabase>
 #include <QQmlEngine>
 
-#if !defined(FA_QML_DEBUG_SOURCE_DIR)
 static bool faWasRegistered;
 static bool faModelWasRegistered;
-#endif
 
 static bool bRegularFontWasRegistered;
 static bool bSolidFontWasRegistered;
@@ -47,33 +45,39 @@ void FontAwesomeQml::registerFAQml(QQmlEngine* engine)
     // if not used it is of almost zero cost
     FontAwesomeHash::registerQML();
 #if defined(FA_QML_DEBUG_SOURCE_DIR)
-    QStringList importPaths = engine->importPathList();
-    QString importPath = QStringLiteral(QT_STRINGIFY(FA_QML_DEBUG_SOURCE_DIR));
-    if(!importPaths.contains(importPath)) {
-        engine->addImportPath(importPath);
+    if(engine) {
+        QStringList importPaths = engine->importPathList();
+        QString importPath = QStringLiteral(QT_STRINGIFY(FA_QML_DEBUG_SOURCE_DIR));
+        if(!importPaths.contains(importPath)) {
+            engine->addImportPath(importPath);
+        }
+        return;
     }
 #else
+    Q_UNUSED(engine)
+#endif
     if(!faWasRegistered) {
-        Q_UNUSED(engine)
         qmlRegisterSingletonType(QUrl("qrc:/qml/FontAwesomeQml/Fontawesome.qml"), "FontAwesomeQml", 1, 0, "FAQ");
         faWasRegistered = true;
     }
-#endif
 }
 
 void FontAwesomeQml::registerFAModelQml(QQmlEngine* engine)
 {
 #if defined(FA_QML_DEBUG_SOURCE_DIR)
-    QStringList importPaths = engine->importPathList();
-    QString importPath = QStringLiteral(QT_STRINGIFY(FA_QML_DEBUG_SOURCE_DIR));
-    if(!importPaths.contains(importPath)) {
-        engine->addImportPath(importPath);
+    if(engine) {
+        QStringList importPaths = engine->importPathList();
+        QString importPath = QStringLiteral(QT_STRINGIFY(FA_QML_DEBUG_SOURCE_DIR));
+        if(!importPaths.contains(importPath)) {
+            engine->addImportPath(importPath);
+        }
+        return;
     }
 #else
+    Q_UNUSED(engine)
+#endif
     if(!faModelWasRegistered) {
-        Q_UNUSED(engine)
         qmlRegisterSingletonType(QUrl("qrc:/qml/FontAwesomeModelQml/FontawesomeModel.qml"), "FontAwesomeModelQml", 1, 0, "FAMQ");
         faModelWasRegistered = true;
     }
-#endif
 }
