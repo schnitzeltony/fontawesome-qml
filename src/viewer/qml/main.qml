@@ -65,8 +65,7 @@ ApplicationWindow {
     Component {
         id: listDelegate
         ItemDelegate {
-            anchors.left: parent.left
-            width: parent.width - appWnd.verticalScrollWidth
+            width: parent ? parent.width - appWnd.verticalScrollWidth : 0
             onClicked: {
                 nameTextField.focus = true
             }
