@@ -76,7 +76,7 @@ install(TARGETS FontAweSomeQml
 include(CMakePackageConfigHelpers)
 write_basic_package_version_file(
     FontAweSomeQmlConfigVersion.cmake
-    VERSION ${PACKAGE_VERSION}
+    VERSION ${PROJECT_VERSION}
     COMPATIBILITY SameMinorVersion
 )
 
