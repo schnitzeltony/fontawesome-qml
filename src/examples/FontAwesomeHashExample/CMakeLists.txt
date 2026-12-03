@@ -13,7 +13,7 @@ target_include_directories(fontawesome-hash-example
 
 target_link_libraries(fontawesome-hash-example
     PRIVATE
-    Qt5::Core
-    Qt5::Quick
+    ${QTX}::Core
+    ${QTX}::Quick
     FontAweSomeQml::FontAweSomeQml
 )
