@@ -3,6 +3,7 @@ import QtQuick 2.0
 
 Item {
     readonly property string fontFamily: "Font Awesome 5 Free"
+    readonly property string fontFamilyBrands: "Font Awesome 5 Brands"
 
     // Tiny helper for colored glyphs
     function colorize(glyph, color) {

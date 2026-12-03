@@ -75,7 +75,7 @@ ApplicationWindow {
                 height: 40
                 Label {
                     width: 40
-                    font.family: FAQ.fontFamily
+                    font.family: model.ttf === "ttfBrand" ? FAQ.fontFamilyBrands : FAQ.fontFamily
                     font.pointSize: 25
                     font.styleName: model.style
                     text: model.glyph
